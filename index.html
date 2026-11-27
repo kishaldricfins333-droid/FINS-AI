@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fins AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10101b;
+  color: white;
+}
+header {
+  padding: 20px;
+  background: linear-gradient(90deg,red,orange,yellow,green,blue,purple);
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 30px; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.welcome {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.welcome h2 { font-size: 27px; }
+.welcome span {
+  background: linear-gradient(90deg,red,orange,yellow,green,blue,violet);
+  color: transparent;
+  background-clip: text;
+}
+#chat {
+  height: 350px;
+  overflow-y: auto;
+  background: #1c1c2b;
+  border: 1px solid #444;
+  border-radius: 15px;
+  padding: 15px;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  background: #303047;
+  overflow-wrap: anywhere;
+}
+.user { background: #514080; }
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #666;
+  background: #242438;
+  color: white;
+}
+button {
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#ff416c,#8b5cf6,#22c1c3);
+  color: white;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌈 FINS AI</h1>
+  <p>Your Smart Digital Companion</p>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Welcome to <span>Fins AI</span></h2>
+    <p>Think smarter. Create more. Connect better.</p>
+  </section>
+
+  <div id="chat">
+    <div class="message">
+      <strong>Fins AI:</strong><br>
+      Hello! Welcome to Fins AI. I'm your new digital companion. What would you like to explore today?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="Ask Fins AI anything...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</main>
+
+<footer>
+  © 2026 Kish Aldric Fins | Fins AI
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = "You: " + message;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent = "Fins AI: Thanks for your message! My AI brain is being connected. I'll be ready to assist you soon.";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
